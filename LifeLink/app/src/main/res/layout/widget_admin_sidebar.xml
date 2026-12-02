@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="240dp"
+    android:layout_height="match_parent"
+    android:background="@color/lifelink_white"
+    android:elevation="4dp"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvSidebarBrand"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="@string/app_name"
+        android:textColor="@color/lifelink_primary"
+        android:textSize="21sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdminOverview"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/admin_overview"
+        android:textAllCaps="false"
+        android:textColor="@color/lifelink_text"
+        app:icon="@drawable/ic_admin"
+        app:iconGravity="textStart"
+        app:iconTint="@color/lifelink_primary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdminDonors"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/admin_donors"
+        android:textAllCaps="false"
+        android:textColor="@color/lifelink_text"
+        app:icon="@drawable/ic_people"
+        app:iconGravity="textStart"
+        app:iconTint="@color/lifelink_primary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdminRequests"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/admin_blood_requests"
+        android:textAllCaps="false"
+        android:textColor="@color/lifelink_text"
+        app:icon="@drawable/ic_requests"
+        app:iconGravity="textStart"
+        app:iconTint="@color/lifelink_primary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdminHospitals"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/admin_hospitals"
+        android:textAllCaps="false"
+        android:textColor="@color/lifelink_text"
+        app:icon="@drawable/ic_home"
+        app:iconGravity="textStart"
+        app:iconTint="@color/lifelink_primary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdminReports"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/admin_reports"
+        android:textAllCaps="false"
+        android:textColor="@color/lifelink_text"
+        app:icon="@drawable/ic_history"
+        app:iconGravity="textStart"
+        app:iconTint="@color/lifelink_primary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdminSettings"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/admin_settings"
+        android:textAllCaps="false"
+        android:textColor="@color/lifelink_text"
+        app:icon="@drawable/ic_person"
+        app:iconGravity="textStart"
+        app:iconTint="@color/lifelink_primary" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdminLogout"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/logout"
+        android:textAllCaps="false"
+        android:textColor="@color/lifelink_dark_red"
+        app:icon="@drawable/ic_logout"
+        app:iconGravity="textStart"
+        app:iconTint="@color/lifelink_dark_red" />
+</LinearLayout>

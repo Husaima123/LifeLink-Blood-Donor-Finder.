@@ -1,0 +1,106 @@
+<resources>
+    <string name="app_name">LifeLink</string>
+    <string name="open_notifications">Open notifications</string>
+    <plurals name="unread_notifications">
+        <item quantity="one">%d unread notification</item>
+        <item quantity="other">%d unread notifications</item>
+    </plurals>
+    <string name="blood_group">Blood group</string>
+    <string name="blood_group_content_description">Blood group %1$s</string>
+    <string name="donor_availability">Donor availability</string>
+    <string name="available_to_donate">Available to donate</string>
+    <string name="not_available_to_donate">Not available to donate</string>
+    <string name="dashboard_stat_content_description">%1$s: %2$s</string>
+    <string name="last_donation_date">Last donation: %1$s</string>
+    <string name="last_donation_not_recorded">No previous donation recorded</string>
+    <string name="donor_card_content_description">%1$s, blood group %2$s, %3$s</string>
+    <string name="request_units_district">%1$d unit(s) \u2022 District: %2$s</string>
+    <string name="request_status_prefix">Status: %1$s</string>
+    <string name="i_can_donate">I can donate</string>
+    <string name="request_closed">Request closed</string>
+    <string name="blood_request_content_description">Request for %1$s, %2$d unit(s), in %3$s</string>
+    <string name="request_date">Requested %1$s</string>
+    <string name="hospital_not_recorded">Hospital not recorded</string>
+    <string name="donation_date_not_recorded">Donation date not recorded</string>
+    <string name="verified_donation">Verified donation</string>
+    <string name="request_id_label">Request: %1$s</string>
+    <string name="donation_card_content_description">Donation at %1$s, %2$s</string>
+    <string name="urgency_content_description">%1$s urgency</string>
+    <string name="request_status_content_description">Request status: %1$s</string>
+    <string name="loading">Loading</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="retry">Retry</string>
+    <string name="search">Search</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_request">Request</string>
+    <string name="nav_my_requests">My Requests</string>
+    <string name="nav_profile">Profile</string>
+    <string name="bottom_navigation">Main navigation</string>
+    <string name="admin_overview">Overview</string>
+    <string name="admin_donors">Donors</string>
+    <string name="admin_blood_requests">Blood Requests</string>
+    <string name="admin_hospitals">Hospitals</string>
+    <string name="admin_reports">Reports</string>
+    <string name="admin_settings">Settings</string>
+    <string name="logout">Logout</string>
+    <string name="unread_notification">Unread notification</string>
+    <string name="blood_group_distribution">Blood group distribution</string>
+    <string name="donation_progress_label">%1$d of %2$d donations completed</string>
+    <string name="donation_progress_description">%1$d of %2$d donations completed (%3$d percent)</string>
+    <string name="table_header">Column: %1$s</string>
+    <string name="table_cell">%1$s: %2$s</string>
+    <string name="notification_card_content_description">%1$s. %2$s. %3$s. Unread: %4$b</string>
+    <string name="distribution_row_description">%1$s: %2$d</string>
+
+    <string-array name="account_roles">
+        <item>Donor</item>
+        <item>Seeker</item>
+    </string-array>
+
+    <string-array name="blood_groups">
+        <item>A+</item>
+        <item>A-</item>
+        <item>B+</item>
+        <item>B-</item>
+        <item>AB+</item>
+        <item>AB-</item>
+        <item>O+</item>
+        <item>O-</item>
+    </string-array>
+
+    <string-array name="signup_blood_groups">
+        <item>Select blood group</item>
+        <item>A+</item>
+        <item>A-</item>
+        <item>B+</item>
+        <item>B-</item>
+        <item>AB+</item>
+        <item>AB-</item>
+        <item>O+</item>
+        <item>O-</item>
+    </string-array>
+
+    <string-array name="blood_filter">
+        <item>All groups</item>
+        <item>A+</item>
+        <item>A-</item>
+        <item>B+</item>
+        <item>B-</item>
+        <item>AB+</item>
+        <item>AB-</item>
+        <item>O+</item>
+        <item>O-</item>
+    </string-array>
+
+    <string-array name="donor_request_filters">
+        <item>All requests</item>
+        <item>Urgent / Emergency</item>
+        <item>My blood group</item>
+    </string-array>
+
+    <string-array name="urgency_levels">
+        <item>Normal</item>
+        <item>Urgent</item>
+        <item>Emergency</item>
+    </string-array>
+</resources>

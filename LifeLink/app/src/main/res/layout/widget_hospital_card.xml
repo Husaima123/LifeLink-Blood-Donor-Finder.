@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/widget_surface"
+    android:orientation="vertical"
+    android:padding="@dimen/lifelink_space_4">
+
+    <TextView
+        android:id="@+id/tvHospitalName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/lifelink_text"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvHospitalAddress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/lifelink_space_2"
+        android:textColor="@color/lifelink_text_secondary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvHospitalPhone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/lifelink_space_2"
+        android:textColor="@color/lifelink_text_secondary"
+        android:textSize="14sp" />
+</LinearLayout>

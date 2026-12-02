@@ -1,0 +1,25 @@
+<resources>
+    <style name="Widget.LifeLink.PrimaryButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/lifelink_button_background</item>
+        <item name="android:textColor">@color/lifelink_button_foreground</item>
+        <item name="cornerRadius">@dimen/lifelink_corner_small</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.LifeLink.SecondaryButton"
+        parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/lifelink_primary</item>
+        <item name="android:textColor">@color/lifelink_primary</item>
+        <item name="cornerRadius">@dimen/lifelink_corner_small</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.LifeLink.TextInput"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/lifelink_primary</item>
+        <item name="hintTextColor">@color/lifelink_text_secondary</item>
+        <item name="android:textColorHint">@color/lifelink_text_secondary</item>
+    </style>
+</resources>

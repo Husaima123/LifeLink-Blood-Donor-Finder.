@@ -1,0 +1,9 @@
+<resources>
+    <declare-styleable name="LifeLinkWidget">
+        <attr name="widgetTitle" format="string" />
+        <attr name="widgetSubtitle" format="string" />
+        <attr name="widgetValue" format="string" />
+        <attr name="widgetIcon" format="reference" />
+        <attr name="widgetContentDescription" format="string" />
+    </declare-styleable>
+</resources>

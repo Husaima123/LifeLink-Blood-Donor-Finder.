@@ -1,0 +1,251 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function isAdmin() {
+      return signedIn()
+          && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function validGroup(g) {
+      return g in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+    }
+
+    function validUrgency(u) {
+      return u in ['Normal', 'Urgent', 'Emergency'];
+    }
+
+    function validPhone(p) {
+      return p is string && p.matches('^\\+?[0-9]{7,15}$');
+    }
+
+    function validDonor() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid','name','bloodGroup','age','district','city','cityLower',
+                               'isAvailable','available','isVerified','showPhone',
+                               'lastDonation','totalDonations','createdAt','updatedAt'])
+          && d.keys().hasAll(['uid','name','bloodGroup','age','district','city','cityLower',
+                              'isAvailable','isVerified','showPhone',
+                              'lastDonation','totalDonations','createdAt','updatedAt'])
+          && d.uid == request.auth.uid
+          && d.name is string && d.name.size() > 1 && d.name.size() <= 60
+          && validGroup(d.bloodGroup)
+          && d.age is int && d.age >= 18 && d.age <= 75
+          && d.district is string && d.district.size() > 0 && d.district.size() <= 60
+          && d.city == d.district
+          && d.cityLower is string && d.cityLower == d.district.lower()
+          && d.isAvailable is bool
+          && get(/databases/$(database)/documents/users/$(request.auth.uid))
+               .data.accountStatus != 'suspended'
+          && (!('available' in d)
+              || (d.available is bool && d.available == d.isAvailable))
+          && d.isVerified == request.auth.token.email_verified
+          && d.showPhone is bool
+          && (d.lastDonation == null || (d.lastDonation is int && d.lastDonation >= 0))
+          && d.totalDonations is int && d.totalDonations >= 0
+          && d.createdAt is timestamp
+          && d.updatedAt is timestamp;
+    }
+
+    function validNewRequest() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['requesterId', 'seekerUid', 'requesterName', 'bloodGroup', 'city',
+                               'cityLower', 'hospital', 'units', 'phone', 'note',
+                               'urgency', 'status', 'createdAt'])
+          && d.keys().hasAll(['requesterId', 'seekerUid', 'requesterName', 'bloodGroup', 'city',
+                              'cityLower', 'hospital', 'units', 'phone', 'status',
+                              'urgency', 'createdAt'])
+          && d.requesterId == request.auth.uid
+          && d.seekerUid == request.auth.uid
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'seeker'
+          && d.requesterName is string && d.requesterName.size() > 1 && d.requesterName.size() <= 60
+          && validGroup(d.bloodGroup)
+          && d.city is string && d.city.size() > 0 && d.city.size() <= 60
+          && d.cityLower is string && d.cityLower == d.city.lower()
+          && d.hospital is string && d.hospital.size() > 1 && d.hospital.size() <= 100
+          && d.units is int && d.units >= 1 && d.units <= 10
+          && validPhone(d.phone)
+          && validUrgency(d.urgency)
+          && (!('note' in d) || (d.note is string && d.note.size() <= 300))
+          && d.status == 'open'
+          && d.createdAt == request.time;
+    }
+
+    // ---------- users and roles ----------
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+                   && request.resource.data.role in ['donor', 'seeker']
+                   && request.resource.data.uid == uid
+                   && request.resource.data.isAvailable == false
+                   && request.resource.data.accountStatus == 'active';
+      allow update: if (isOwner(uid)
+                    && request.resource.data.diff(resource.data)
+                         .affectedKeys().hasOnly([
+                           'name','age','bloodGroup','district','phone','email',
+                           'isAvailable','lastDonated','isVerified','notificationsEnabled'
+                         ]))
+                   || (isOwner(uid)
+                       && (!('role' in resource.data)
+                           || !(resource.data.role is string)
+                           || (resource.data.role != 'admin'
+                               && resource.data.role != 'donor'
+                               && resource.data.role != 'seeker'))
+                       && request.resource.data.role in ['donor', 'seeker']
+                       && request.resource.data.diff(resource.data)
+                            .affectedKeys().hasOnly(['role']))
+                   || isAdmin();
+      allow delete: if isAdmin();
+
+      match /savedDonors/{donorUid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+                    && donorUid != uid
+                    && exists(/databases/$(database)/documents/donors/$(donorUid))
+                    && request.resource.data.keys().hasOnly(['donorUid','savedAt'])
+                    && request.resource.data.donorUid == donorUid
+                    && request.resource.data.savedAt is timestamp;
+      }
+
+      match /fcmTokens/{tokenId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+                    && request.resource.data.keys().hasOnly(['token','platform','updatedAt'])
+                    && request.resource.data.token == tokenId
+                    && request.resource.data.token is string
+                    && request.resource.data.token.size() <= 2000
+                    && request.resource.data.platform == 'android'
+                    && request.resource.data.updatedAt is timestamp;
+      }
+    }
+
+    // ---------- donors ----------
+    match /donors/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isOwner(uid) && validDonor();
+      allow delete: if isOwner(uid);
+
+      // Phone number lives in a private sub-document.
+      // Owner always; others only when the donor turned "showPhone" on.
+      match /private/{docId} {
+        allow read: if isOwner(uid)
+                    || (signedIn()
+                        && get(/databases/$(database)/documents/donors/$(uid)).data.showPhone == true);
+        allow create, update: if isOwner(uid)
+                    && docId == 'contact'
+                    && request.resource.data.keys().hasOnly(['phone'])
+                    && validPhone(request.resource.data.phone);
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // ---------- blood requests ----------
+    match /bloodRequests/{requestId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validNewRequest();
+
+      // Only the requester may change status (and nothing else)
+      allow update: if isOwner(resource.data.requesterId)
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+                    && request.resource.data.status in ['open', 'fulfilled', 'closed', 'cancelled'];
+
+      allow delete: if isOwner(resource.data.requesterId);
+    }
+
+    // ---------- donations ----------
+    match /donations/{donationId} {
+      allow read: if signedIn()
+                  && (isOwner(resource.data.donorUid) || isAdmin());
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- notifications ----------
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && isOwner(resource.data.toUid);
+      allow update: if signedIn()
+                    && isOwner(resource.data.toUid)
+                    && request.resource.data.diff(resource.data)
+                         .affectedKeys().hasOnly(['read'])
+                    && request.resource.data.read is bool;
+      allow delete: if signedIn() && isOwner(resource.data.toUid);
+    }
+
+    // ---------- donor responses ----------
+    match /donorResponses/{responseId} {
+      allow read: if signedIn()
+                  && (isOwner(resource.data.donorUid)
+                      || isOwner(resource.data.seekerUid)
+                      || isAdmin());
+      allow create: if signedIn()
+                    && isOwner(request.resource.data.donorUid)
+                    && request.resource.data.status == 'accepted';
+      allow update: if isAdmin()
+                    || (signedIn()
+                        && isOwner(resource.data.donorUid)
+                        && request.resource.data.diff(resource.data)
+                             .affectedKeys().hasOnly(['status']));
+      allow delete: if isAdmin();
+
+      match /donors/{donorUid} {
+        allow get: if signedIn()
+                   && (isOwner(donorUid)
+                       || (exists(/databases/$(database)/documents/donorResponses/$(responseId)/donors/$(donorUid))
+                           && (isOwner(resource.data.seekerUid) || isAdmin())));
+        allow list: if signedIn()
+                    && (isOwner(resource.data.donorUid)
+                        || isOwner(resource.data.seekerUid)
+                        || isAdmin());
+        allow create: if signedIn()
+                      && isOwner(donorUid)
+                      && get(/databases/$(database)/documents/users/$(donorUid)).data.role == 'donor'
+                      && get(/databases/$(database)/documents/donors/$(donorUid)).data.isAvailable == true
+                      && request.resource.data.donorUid == donorUid
+                      && request.resource.data.requestId == responseId
+                      && request.resource.data.seekerUid != donorUid
+                      && request.resource.data.status == 'accepted'
+                      && request.resource.data.seekerUid
+                           == get(/databases/$(database)/documents/bloodRequests/$(responseId)).data.requesterId
+                      && get(/databases/$(database)/documents/bloodRequests/$(responseId)).data.status in ['open', 'Open']
+                      && request.resource.data.keys().hasOnly([
+                           'requestId','donorUid','seekerUid','donorName',
+                           'bloodGroup','status','createdAt'
+                         ]);
+      }
+    }
+
+    // Allows a donor to query their response records using a collection-group query.
+    match /{path=**}/donors/{donorUid} {
+      allow list: if signedIn()
+                  && (isOwner(resource.data.donorUid)
+                      || isOwner(resource.data.seekerUid)
+                      || isAdmin());
+    }
+
+    // ---------- hospitals ----------
+    match /hospitals/{hospitalId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---------- application settings ----------
+    match /settings/{settingId} {
+      allow read, write: if isAdmin();
+    }
+
+    // everything else is denied
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

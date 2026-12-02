@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LifeLink">
+
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".notifications.LifeLinkMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <activity android:name=".ui.LoginActivity" />
+        <activity android:name=".ui.RegisterActivity" />
+        <activity android:name=".ui.MainActivity" />
+        <activity android:name=".ui.MyRequestsActivity" />
+        <activity android:name=".ui.SeekerProfileActivity" />
+        <activity android:name=".ui.SavedDonorsActivity" />
+        <activity android:name=".ui.DonorHomeActivity" />
+        <activity android:name=".ui.DonorRequestsActivity" />
+        <activity android:name=".ui.DonationHistoryActivity" />
+        <activity android:name=".ui.ProfileActivity" />
+        <activity android:name=".ui.RequestsActivity" />
+        <activity android:name=".ui.NewRequestActivity" />
+        <activity android:name=".ui.AdminDashboardActivity" />
+        <activity android:name=".ui.ForgotPasswordActivity" />
+        <activity android:name=".ui.VerifyEmailActivity" />
+        <activity android:name=".ui.NotificationActivity" />
+    </application>
+</manifest>

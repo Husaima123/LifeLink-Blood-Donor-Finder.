@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#FFFFFF" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Create account" android:textSize="28sp" android:textStyle="bold"
+            android:textColor="#202020" android:layout_marginBottom="24dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Account type" android:textStyle="bold" android:textColor="#555555" />
+        <Spinner android:id="@+id/spRole" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input" />
+        <EditText android:id="@+id/etName" android:layout_width="match_parent"
+            android:layout_height="56dp" style="@style/LifeLinkInput"
+            android:background="@drawable/bg_input" android:padding="16dp"
+            android:hint="Full name" android:inputType="textPersonName|textCapWords" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/donorFields"
+            android:orientation="horizontal" android:layout_marginTop="12dp">
+            <EditText android:id="@+id/etAge" android:layout_width="0dp"
+                android:layout_height="56dp" android:layout_weight="1"
+                style="@style/LifeLinkInput" android:background="@drawable/bg_input"
+                android:padding="16dp" android:hint="Age" android:inputType="number" />
+            <Spinner android:id="@+id/spBloodGroup" android:layout_width="0dp"
+                android:layout_height="56dp" android:layout_weight="1"
+                android:layout_marginStart="12dp" android:background="@drawable/bg_input" />
+        </LinearLayout>
+        <EditText android:id="@+id/etDistrict" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="12dp"
+            style="@style/LifeLinkInput" android:background="@drawable/bg_input"
+            android:padding="16dp" android:hint="District" android:inputType="textCapWords" />
+        <EditText android:id="@+id/etPhone" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="12dp"
+            style="@style/LifeLinkInput" android:background="@drawable/bg_input"
+            android:padding="16dp" android:hint="Phone number" android:inputType="phone" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Email" android:textStyle="bold" android:textColor="#555555"
+            android:layout_marginTop="12dp" />
+        <EditText android:id="@+id/etEmail" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input" android:padding="16dp"
+            style="@style/LifeLinkInput"
+            android:hint="you@example.com" android:inputType="textEmailAddress" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Password" android:textStyle="bold" android:textColor="#555555"
+            android:layout_marginTop="16dp" />
+        <EditText android:id="@+id/etPassword" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input" android:padding="16dp"
+            style="@style/LifeLinkInput"
+            android:hint="At least 8 characters" android:inputType="textPassword" />
+        <EditText android:id="@+id/etConfirmPassword" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="12dp"
+            style="@style/LifeLinkInput" android:background="@drawable/bg_input"
+            android:padding="16dp" android:hint="Confirm password" android:inputType="textPassword" />
+        <Button android:id="@+id/btnRegister" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="24dp"
+            android:text="Sign up" android:textAllCaps="false" android:backgroundTint="#C62828" />
+        <TextView android:id="@+id/tvGoLogin" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center"
+            android:padding="16dp" android:text="Already have an account? Sign in"
+            android:textColor="#C62828" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="32dp"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tvDistributionGroup"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/lifelink_text"
+        android:textStyle="bold" />
+
+    <ProgressBar
+        android:id="@+id/progressDistribution"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="8dp"
+        android:layout_weight="1"
+        android:max="100"
+        android:progressTint="@color/lifelink_primary"
+        android:progressBackgroundTint="@color/lifelink_light_grey" />
+
+    <TextView
+        android:id="@+id/tvDistributionCount"
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:textColor="@color/lifelink_text_secondary" />
+</LinearLayout>

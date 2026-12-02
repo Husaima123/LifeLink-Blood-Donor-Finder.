@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#FFFFFF" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+        <View android:layout_width="match_parent" android:layout_height="60dp" />
+        <ImageView android:layout_width="72dp" android:layout_height="72dp"
+            android:src="@drawable/ic_blood_drop" android:contentDescription="LifeLink" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="LifeLink" android:textSize="32sp" android:textStyle="bold"
+            android:textColor="#202020" android:gravity="center" android:layout_marginTop="8dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Every drop connects a life" android:gravity="center"
+            android:textColor="#777777" android:layout_marginBottom="32dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Email" android:textStyle="bold" android:textColor="#555555" />
+        <EditText android:id="@+id/etEmail" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input" android:padding="16dp"
+            style="@style/LifeLinkInput"
+            android:hint="you@example.com" android:inputType="textEmailAddress" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Password" android:textStyle="bold" android:textColor="#555555"
+            android:layout_marginTop="16dp" />
+        <EditText android:id="@+id/etPassword" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input" android:padding="16dp"
+            style="@style/LifeLinkInput"
+            android:hint="Enter your password" android:inputType="textPassword" />
+        <TextView android:id="@+id/tvForgotPassword" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="start"
+            android:layout_marginTop="12dp" android:text="Forgot password?"
+            android:textColor="#C62828" android:textStyle="bold" />
+        <Button android:id="@+id/btnLogin" android:layout_width="match_parent"
+            android:layout_height="56dp" android:layout_marginTop="20dp"
+            android:text="Log in" android:textAllCaps="false" android:backgroundTint="#C62828" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Your role is detected automatically after you log in."
+            android:gravity="center" android:layout_marginTop="16dp" android:textColor="#777777" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <TextView android:id="@+id/btnGoRegister" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center"
+            android:padding="16dp" android:text="New to LifeLink? Create account"
+            android:textColor="#777777" />
+    </LinearLayout>
+</ScrollView>

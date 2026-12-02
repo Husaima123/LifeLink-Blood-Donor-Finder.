@@ -1,0 +1,13 @@
+<resources>
+    <color name="lifelink_icon_background">#D62839</color>
+    <color name="lifelink_primary">#D62839</color>
+    <color name="lifelink_dark_red">#A4161A</color>
+    <color name="lifelink_white">#F6EFEF</color>
+    <color name="lifelink_background">#F8F9FB</color>
+    <color name="lifelink_light_grey">#F1F3F5</color>
+    <color name="lifelink_text">#212529</color>
+    <color name="lifelink_text_secondary">#6C757D</color>
+    <color name="lifelink_border">#DEE2E6</color>
+    <color name="lifelink_success">#21865E</color>
+    <color name="lifelink_warning">#A66A12</color>
+</resources>

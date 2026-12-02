@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/widget_surface"
+    android:gravity="center"
+    android:minHeight="72dp"
+    android:orientation="vertical"
+    android:padding="@dimen/lifelink_space_3">
+
+    <TextView
+        android:id="@+id/tvBloodGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/blood_group"
+        android:textColor="@color/lifelink_primary"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvBloodGroupCaption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/blood_group"
+        android:textColor="@color/lifelink_text_secondary"
+        android:textSize="11sp" />
+</LinearLayout>
